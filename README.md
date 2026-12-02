@@ -76,8 +76,8 @@ This project connects **text processing, data preparation, semantic modeling and
 ## How to open
 
 1. Download or clone the repository.
-2. Open `EuropeanAnthems.pbip` in a recent Power BI Desktop version supporting PBIP / PBIR.
-3. The Power Query sources currently refer to CSV files on the original computer (`C:\Users\Admin\Desktop\InHolland\...`). The four CSV files are included in the repository's `data/` folder. To refresh the model, update the four Power Query source paths to point to those downloaded files.
+2. Before opening the PBIP, run `python scripts/configure_local_sources.py` from the extracted repository in Windows (Python 3 required). This configures all four CSV sources for your local checkout without changing the model calculations. Alternatively update the four source paths manually in Power Query.
+3. Open `EuropeanAnthems.pbip` in a recent Power BI Desktop version supporting PBIP / PBIR and refresh. Do not commit the resulting machine-specific paths.
 4. The included `anthem-portfolio-theme.json` can be imported manually using **View → Themes → Browse for themes** if you want to refine the visual palette further.
 5. Check the visuals and optionally export an updated screenshot from Power BI Desktop.
 
@@ -87,7 +87,7 @@ This project connects **text processing, data preparation, semantic modeling and
 - Tokenization, text normalization, and source-text versions are not verifiable from the provided project archive alone.
 - Some metrics are aggregated over the combined table; country selections change their meaning.
 - Basemap place-name language may follow the Power BI map service, locale, and client settings rather than the report's English titles.
-- The model retains machine-specific CSV source paths; refresh requires updating them to the four CSV files included in `data/`.
+- The original PBIP retains historical machine-specific CSV source paths. The included [local setup helper](scripts/configure_local_sources.py) configures those paths in a downloaded copy; the original PBIX is unchanged.
 
 ## Repository contents
 
