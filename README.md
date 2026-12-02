@@ -6,6 +6,8 @@ A comparative text-analytics project examining the national anthems of **the Net
 
 > **Preview:** Screenshot from the original Power BI report. The editable project files are available below.
 
+[**Power BI report**](EuropeanAnthems.pbix) · [**PDF preview**](EuropeanAnthems.pdf) · [**Data**](data/) · [**Pig and Hive workflow**](PROCESSING_GUIDE.md)
+
 ## Business / analytical question
 
 How do the four national anthems compare in length, lexical diversity, word length, common vocabulary, and a simple constructed measure of textual complexity?
@@ -30,6 +32,19 @@ How do the four national anthems compare in length, lexical diversity, word leng
 | Poetic Complexity Index | Average Word Length × Vocabulary Richness |
 
 **Metric interpretation:** The original Power BI measure `AVERAGE(All_Words[word_length])` is the unweighted average across word-frequency rows. The Pig/Hive scripts additionally calculate a frequency-weighted mean, `SUM(word_length * word_count) / SUM(word_count)`, representing the average across word occurrences. These are intentionally distinct measures and should not be compared as though they were identical. The source model retains Dutch internal measure names so existing report references continue to work; English visual titles are provided for portfolio presentation.
+
+## Findings from the included CSV data
+
+The following values were independently recalculated from the four word-frequency CSVs, not copied from the dashboard.
+
+| Country | Word occurrences | Unique words | Weighted mean word length | Unweighted mean word length | Vocabulary richness |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Netherlands | 534 | 276 | 4.53 | 5.80 | 51.7% |
+| Belgium | 79 | 48 | 4.34 | 4.71 | 60.8% |
+| Germany | 113 | 67 | 5.27 | 5.24 | 59.3% |
+| France | 307 | 199 | 5.05 | 6.07 | 64.8% |
+
+France has the highest vocabulary-richness ratio in these supplied extracts; Germany has the highest occurrence-weighted mean word length. The Netherlands has the longest extract by token count. The ratios are sensitive to excerpt length, repeated verses, tokenization and language; these figures do not rank the literary merit of the anthems. Full-text versions and their reuse terms are not verified.
 
 ## End-to-end analytical workflow
 
@@ -85,4 +100,3 @@ This project connects **text processing, data preparation, semantic modeling and
 - `pig/anthem_analysis.pig` — word-frequency aggregation in Apache Pig
 - `hive/anthem_analysis.hql` — Hive external tables and country metrics
 - `PROCESSING_GUIDE.md` — setup, definitions and reproducibility limitations
-
