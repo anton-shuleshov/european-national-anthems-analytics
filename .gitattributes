@@ -1,0 +1,6 @@
+# Preserve the actual Big Data and Power BI source languages.
+*.hql linguist-language=HiveQL linguist-detectable=true
+*.pig linguist-language=PigLatin linguist-detectable=true
+*.tmdl linguist-language=TMDL linguist-detectable=true
+# Embedded map and theme assets are not analytical code.
+/EuropeanAnthems.Report/StaticResources/** -linguist-detectable
