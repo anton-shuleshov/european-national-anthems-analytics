@@ -100,3 +100,7 @@ This project connects **text processing, data preparation, semantic modeling and
 - `pig/anthem_analysis.pig` — word-frequency aggregation in Apache Pig
 - `hive/anthem_analysis.hql` — Hive external tables and country metrics
 - `PROCESSING_GUIDE.md` — setup, definitions and reproducibility limitations
+
+## Source languages
+
+The source includes HiveQL, Pig Latin and Power BI TMDL model definitions; the Python helper configures local paths. Embedded map and theme resources are not counted as analytical source code.
