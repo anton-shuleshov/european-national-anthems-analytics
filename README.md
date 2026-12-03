@@ -104,3 +104,9 @@ This project connects **text processing, data preparation, semantic modeling and
 ## Source languages
 
 The source includes HiveQL, Pig Latin and Power BI TMDL model definitions; the Python helper configures local paths. Embedded map and theme resources are not counted as analytical source code.
+
+## Maintenance and verification
+
+[![Portfolio file integrity](https://github.com/anton-shuleshov/european-national-anthems-analytics/actions/workflows/portfolio-integrity.yml/badge.svg)](https://github.com/anton-shuleshov/european-national-anthems-analytics/actions/workflows/portfolio-integrity.yml)
+
+The original PBIX and editable source remain unchanged. The review checks the CSV counts and editable project structure, not execution of Hadoop/Pig/Hive or Desktop map interactions. Run `python scripts/validate_portfolio.py` for read-only file and source checks. The workflow does not execute the Power BI engine, and its status is not a guarantee of KPI correctness. Historical source files and reports have not been altered in this audit.
